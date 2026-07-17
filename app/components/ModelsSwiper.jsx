@@ -1,6 +1,13 @@
 "use client";
 
-import "@google/model-viewer";
+import dynamic from "next/dynamic";
+
+const ModelViewer = dynamic(
+  () => import("./ModelViewer"),
+  {
+    ssr: false,
+  }
+);
 
 import { Swiper, SwiperSlide } from "swiper/react";
 import { Navigation, Autoplay } from "swiper/modules";
@@ -66,68 +73,10 @@ export default function ModelSwiper() {
           }}
         >
           <SwiperSlide>
-          <model-viewer
-  src="/models/Three.glb"
-  alt="AI Model"
-
-  camera-controls
-  auto-rotate
-  auto-rotate-delay="0"
-  rotation-per-second="20deg"
-
-  ar
-  ar-modes="webxr scene-viewer quick-look"
-  ar-scale="auto"
-  ar-placement="floor"
-
-  environment-image="legacy"
-
-  exposure="1.5"
-
-  shadow-intensity="1"
-  shadow-softness="0.8"
-
-  interaction-prompt="auto"
-
-  style={{
-    width: "100%",
-    height: "300px",
-    backgroundColor: "#141210",
-    borderRadius: "20px",
-  }}
-/>
+          <ModelViewer src="/models/Three.glb" />
           </SwiperSlide>
           <SwiperSlide>
-          <model-viewer
-  src="/models/eight.glb"
-  alt="AI Model"
-
-  camera-controls
-  auto-rotate
-  auto-rotate-delay="0"
-  rotation-per-second="20deg"
-
-  ar
-  ar-modes="webxr scene-viewer quick-look"
-  ar-scale="auto"
-  ar-placement="floor"
-
-  environment-image="legacy"
-
-  exposure="1.5"
-
-  shadow-intensity="1"
-  shadow-softness="0.8"
-
-  interaction-prompt="auto"
-
-  style={{
-    width: "100%",
-    height: "300px",
-    backgroundColor: "#141210",
-    borderRadius: "20px",
-  }}
-/>
+          <ModelViewer src="/models/eight.glb" />
           </SwiperSlide>
         </Swiper>
 
