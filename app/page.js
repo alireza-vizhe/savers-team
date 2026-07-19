@@ -5,6 +5,7 @@ import WebSwiper from './components/WebSwiper';
 import AppSwiper from './components/AppSwiper';
 import ModelSwiper from './components/ModelsSwiper';
 import PhotoSwiper from './components/PhotoEdit';
+import VideoSwiper from './components/VideoSwiper';
 
 export default function Home() {
   const [menuOpen, setMenuOpen] = useState(false);
@@ -242,6 +243,7 @@ export default function Home() {
           </div>
           <div className="visual v-video"><span className="badge mono">TIMELINE — 00:24</span></div>
         </div>
+        <VideoSwiper/>
       </section>
 
       {/* 02 PHOTO EDITING */}
